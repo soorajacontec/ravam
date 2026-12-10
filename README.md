@@ -176,6 +176,18 @@ Created by **SSK-BLUM**.
 
 © 2026 SSK-BLUM. All rights reserved.
 
+## Download
+
+Desktop apps for **v1.3.0** ([all releases](https://github.com/soorajacontec/ravam/releases)). They run fully offline.
+
+| Platform | Download |
+|---|---|
+| Windows 10/11 (x64) | [Installer](https://github.com/soorajacontec/ravam/releases/download/v1.3.0/RAVAM-Setup-1.3.0-x64.exe) · [Portable](https://github.com/soorajacontec/ravam/releases/download/v1.3.0/RAVAM-Portable-1.3.0-x64.exe) |
+| macOS | [Apple Silicon (arm64)](https://github.com/soorajacontec/ravam/releases/download/v1.3.0/RAVAM-1.3.0-mac-arm64.zip) · [Intel (x64)](https://github.com/soorajacontec/ravam/releases/download/v1.3.0/RAVAM-1.3.0-mac-x64.zip) |
+| Linux (x64) | [AppImage](https://github.com/soorajacontec/ravam/releases/download/v1.3.0/RAVAM-1.3.0-linux-x86_64.AppImage) · [.deb](https://github.com/soorajacontec/ravam/releases/download/v1.3.0/ravam_1.3.0_amd64.deb) · [.rpm](https://github.com/soorajacontec/ravam/releases/download/v1.3.0/ravam-1.3.0-1.x86_64.rpm) |
+
+The apps are unsigned. On **macOS**, right-click the app and choose Open, or run `xattr -cr /Applications/RAVAM.app`. On **Windows**, choose More info → Run anyway in SmartScreen. On **Linux**, `chmod +x` the AppImage before running it.
+
 ## Desktop builds (Electron)
 
 This folder wraps the web app in `app/` with Electron 33 and packages it with electron-builder 25.
