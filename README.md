@@ -10,6 +10,7 @@
 [![Offline](https://img.shields.io/badge/works-offline-2EB67D)](#how-it-works)
 [![No audio files](https://img.shields.io/badge/audio-100%25%20synthesised-8B5CF6)](#how-it-works)
 [![No dependencies](https://img.shields.io/badge/dependencies-none-lightgrey)](#project-structure)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **[▶ Open the live app](https://soorajacontec.github.io/ravam/)**
 
