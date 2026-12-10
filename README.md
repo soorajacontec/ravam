@@ -237,3 +237,7 @@ All builds are unsigned by default, so Windows SmartScreen and macOS Gatekeeper 
 - `build/icon.png` — 512×512 source icon (converted to `.ico`/`.icns` automatically)
 - `package.json` — scripts and electron-builder config
 - `package-linux.sh` — deb/rpm packager
+
+## License
+
+[MIT](LICENSE)
