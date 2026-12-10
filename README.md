@@ -175,3 +175,65 @@ Created by **SSK-BLUM**.
 ## License
 
 © 2026 SSK-BLUM. All rights reserved.
+
+## Desktop builds (Electron)
+
+This folder wraps the web app in `app/` with Electron 33 and packages it with electron-builder 25.
+
+### Requirements
+
+- Node.js 18+ and npm
+- Internet access on the first build (Electron and builder tools are downloaded and cached)
+
+```bash
+npm install
+npm start          # run the app in development
+```
+
+Outputs are written to `dist/`.
+
+### Build matrix
+
+| Target | Command | Build on | Output |
+|---|---|---|---|
+| Windows installer + portable (x64) | `npm run dist:win` | Windows, Linux (needs `wine`), macOS | `RAVAM-Setup-<ver>-x64.exe`, `RAVAM-Portable-<ver>-x64.exe` |
+| macOS DMG + zip (arm64, x64) | `npm run dist:mac` | **macOS only** (DMG needs `hdiutil`) | `RAVAM-<ver>-mac-<arch>.dmg` / `.zip` |
+| Linux AppImage (x64) | `npm run dist:appimage` | Linux | `RAVAM-<ver>-linux-x86_64.AppImage` |
+| Linux deb + rpm (x64) | `npm run dist` then `./package-linux.sh` | Linux (needs `rpmbuild`) | `ravam_<ver>_amd64.deb`, `ravam-<ver>-1.x86_64.rpm` |
+
+### Windows
+```bash
+npm run dist:win
+```
+- Installer is per-user, lets you choose the folder, and creates Start Menu and desktop shortcuts.
+- Cross-building from Linux requires `wine`.
+- Targets Windows 10/11 (Electron 33 does not support Windows 7/8).
+
+### macOS
+```bash
+npm run dist:mac
+```
+- Run on a Mac. On Linux or Windows only the `.zip` can be produced (`npx electron-builder --mac zip --arm64 --x64`).
+- Builds native arm64 (Apple Silicon) and x64 (Intel) separately.
+- The app is unsigned. First launch: right-click the app → Open, or run `xattr -cr /Applications/RAVAM.app`.
+
+### Linux
+```bash
+npm run dist:appimage          # AppImage
+npm run dist && ./package-linux.sh   # deb + rpm
+```
+- AppImage: `chmod +x` and run. Some distros need FUSE 2 (`libfuse2`), or use `--appimage-extract-and-run`.
+- `package-linux.sh` builds the `.deb` and `.rpm` from `dist/linux-unpacked` without `fpm`; it needs `ar`, `tar` and `rpmbuild`.
+
+### Signing (optional)
+
+All builds are unsigned by default, so Windows SmartScreen and macOS Gatekeeper show warnings on first run.
+- Windows: set `CSC_LINK` and `CSC_KEY_PASSWORD` to a code-signing certificate.
+- macOS: set `CSC_LINK`/`CSC_KEY_PASSWORD`, change `mac.identity` in `package.json` from `null`, and add notarization (`APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`).
+
+### Layout
+
+- `app/` — `main.js` (Electron main process), `index.html` (the app), icons, manifest
+- `build/icon.png` — 512×512 source icon (converted to `.ico`/`.icns` automatically)
+- `package.json` — scripts and electron-builder config
+- `package-linux.sh` — deb/rpm packager

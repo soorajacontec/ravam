@@ -1,0 +1,133 @@
+{
+  "name": "ravam",
+  "productName": "RAVAM",
+  "version": "1.3.0",
+  "description": "RAVAM - Rhythm of the Earth. Generative sounds and music, fully offline.",
+  "main": "app/main.js",
+  "author": "SSK-BLUM <soorajacontec@gmail.com>",
+  "homepage": "https://github.com/soorajacontec/ravam",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux deb rpm",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist:mac": "electron-builder --mac dmg zip --arm64 --x64",
+    "dist:appimage": "electron-builder --linux AppImage --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.sskblum.ravam",
+    "productName": "RAVAM",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/README*"
+    ],
+    "linux": {
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "maintainer": "SSK-BLUM <soorajacontec@gmail.com>",
+      "synopsis": "Rhythm of the Earth",
+      "target": [
+        "deb",
+        "rpm",
+        "AppImage"
+      ],
+      "artifactName": "RAVAM-${version}-linux-${arch}.${ext}"
+    },
+    "asar": true,
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "legalTrademarks": "SSK-BLUM"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "RAVAM-Setup-${version}-x64.${ext}"
+    },
+    "portable": {
+      "artifactName": "RAVAM-Portable-${version}-x64.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "build/icon.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "RAVAM-${version}-mac-${arch}.${ext}",
+      "extendInfo": {
+        "NSRequiresAquaSystemAppearance": false,
+        "LSApplicationCategoryType": "public.app-category.music"
+      }
+    },
+    "dmg": {
+      "title": "RAVAM ${version}",
+      "artifactName": "RAVAM-${version}-mac-${arch}.${ext}",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soorajacontec/ravam.git"
+  }
+}
