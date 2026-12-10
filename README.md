@@ -25,6 +25,14 @@ RAVAM lets you layer rain, Indian and world instruments, temple bells, focus noi
 | <img src="docs/screenshots/timer.png" width="240" alt="Focus timer"> | <img src="docs/screenshots/themes.png" width="240" alt="Colour and metallic themes in light mode"> | <img src="docs/screenshots/help.png" width="240" alt="How to use guide"> |
 | **Focus timer** | **Colour and metallic themes** | **Built-in how-to guide** |
 
+### Desktop app
+
+<p align="center">
+  <img src="docs/screenshots/desktop-mix-dark.png" width="760" alt="RAVAM desktop app in dark mode with the Theta Flow preset"><br><br>
+  <img src="docs/screenshots/desktop-mix-light-gold.png" width="760" alt="RAVAM desktop app in light mode with the Gold metallic theme"><br><br>
+  <img src="docs/screenshots/desktop-themes.png" width="760" alt="RAVAM desktop app with the theme picker open">
+</p>
+
 ## Features
 
 - **193 sounds in 9 sections**, each with its own volume slider. Mix as many as you like.
