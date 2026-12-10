@@ -1,0 +1,19 @@
+name: Feature or sound request
+description: Suggest a new sound, preset, theme or feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: For a new sound, describe it and which section it belongs in. All sound is synthesised, so a reference recording or description helps.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+  - type: textarea
+    id: alt
+    attributes:
+      label: Alternatives you considered

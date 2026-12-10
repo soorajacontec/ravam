@@ -1,0 +1,42 @@
+name: Bug report
+description: Something is broken or sounds wrong
+labels: [bug]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Web app / PWA (browser)
+        - Windows desktop app
+        - macOS desktop app
+        - Linux desktop app
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and platform
+      description: App version (for example 1.3.0), OS version, and browser if it is the web app.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Name the sound, preset or setting involved. Say what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or console output
+      description: Optional.
