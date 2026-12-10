@@ -1,0 +1,28 @@
+name: Build macOS DMG
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the DMGs to
+        default: v1.3.0
+permissions:
+  contents: write
+jobs:
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx electron-builder --mac dmg --arm64 --x64
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg
+          path: dist/*.dmg
+      - run: gh release upload "${{ inputs.tag }}" dist/*.dmg --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
